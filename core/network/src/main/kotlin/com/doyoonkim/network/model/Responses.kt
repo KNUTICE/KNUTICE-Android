@@ -4,6 +4,7 @@ import androidx.annotation.Keep
 import com.doyoonkim.network.model.dto.CarrelRoomStatusDTO
 import com.doyoonkim.network.model.dto.NoticeSummaryDTO
 import com.doyoonkim.network.model.dto.TipDTO
+import com.doyoonkim.network.model.dto.TopicInfo
 import com.doyoonkim.network.model.dto.TopicSubscriptionStatus
 import com.doyoonkim.network.model.dto.TopicSubscriptionStatusDTO
 import com.google.gson.annotations.SerializedName
@@ -92,4 +93,10 @@ data class TopicSubscriptionStatusResponse(
 data class TopicSubscriptionUpdateResponse(
     @SerializedName("metaData") var result: Metadata? = Metadata(),
     @SerializedName("data") var body: Boolean? = null
+)
+
+@Keep
+data class TopicInfoFetchResult(
+    @SerializedName("metaData") var result: Metadata? = Metadata(),
+    @SerializedName("data") var body: ArrayList<TopicInfo>? = null
 )

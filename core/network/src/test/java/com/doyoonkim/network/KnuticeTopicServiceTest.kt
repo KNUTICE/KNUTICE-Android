@@ -1,7 +1,7 @@
 package com.doyoonkim.network
 
 import com.doyoonkim.network.model.TopicSubscriptionUpdateRequest
-import com.doyoonkim.network.model.dto.SubscribedTopic
+import com.doyoonkim.network.model.dto.TopicInfo
 import com.doyoonkim.network.model.dto.TopicSubscriptionStatus
 import com.doyoonkim.network.retrofit.KnuticeTopicService
 import com.google.gson.Gson
@@ -9,6 +9,7 @@ import kotlinx.coroutines.runBlocking
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
 import model.Metadata
+import model.TopicInfoFetchResult
 import model.TopicSubscriptionStatusResponse
 import model.TopicSubscriptionUpdateResponse
 import okhttp3.Headers
@@ -78,7 +79,7 @@ class KnuticeTopicServiceTest {
             ),
             body = TopicSubscriptionStatus(
                 subscribed = listOf(
-                    SubscribedTopic(
+                    TopicInfo(
                         topic = "topic",
                         id = 1,
                         name = "Test Topic",
@@ -213,6 +214,98 @@ class KnuticeTopicServiceTest {
             assertNotNull(errorBodyResponseJson)
 
             val actual = Gson().fromJson(errorBodyResponseJson, TopicSubscriptionUpdateResponse::class.java)
+            assertEquals(expected, actual)
+        }
+    }
+
+    @Test
+    fun deserialize_getTopicIdByName_onSuccess() = runBlocking {
+        val mockResponse = MockResponse(
+            code = 200,
+            headers = Headers.headersOf("Content-Type", "application/json"),
+            body = """
+                {
+                  "metaData": {
+                    "success": true,
+                    "code": 200,
+                    "message": "success"
+                  },
+                  "data": [
+                    {
+                      "topic": "COMPUTER_ENGINEERING",
+                      "topicId": 300,
+                      "name": "컴퓨터공학과",
+                      "college": "AI융합대학"
+                    }
+                  ]
+                }
+            """.trimIndent()
+        )
+        mockServer.enqueue(mockResponse)
+
+        val expected = TopicInfoFetchResult(
+            result = Metadata(
+                isSuccessful = true,
+                resultCode = 200,
+                resultMessage = "success"
+            ),
+            body = arrayListOf(
+                TopicInfo(
+                    topic = "COMPUTER_ENGINEERING",
+                    id = 300,
+                    name = "컴퓨터공학과",
+                    college = "AI융합대학"
+                )
+            )
+        )
+
+        val actual = api.getTopicIdByName(
+            locale = "ko-KR",
+            topicName = "COMPUTER_ENGINEERING"
+        )
+
+        assertEquals(expected, actual)
+    }
+
+    @Test
+    fun deserialize_getTopicIdByName_onFailure() = runBlocking {
+        val mockResponse = MockResponse(
+            code = 404,
+            headers = Headers.headersOf("Content-Type", "application/json"),
+            body = """
+                {
+                  "metaData": {
+                    "success": false,
+                    "code": 404,
+                    "message": "failure"
+                  }
+                }
+            """.trimIndent()
+        )
+        mockServer.enqueue(mockResponse)
+
+        val expected = TopicInfoFetchResult(
+            result = Metadata(
+                isSuccessful = false,
+                resultCode = 404,
+                resultMessage = "failure"
+            ),
+            body = null
+        )
+
+        try {
+            api.getTopicIdByName(
+                locale = "ko-KR",
+                topicName = "TANGERINE_PACKAGING"
+            )
+            fail("Expected Exception is not thrown")
+        } catch (e: HttpException) {
+            assertEquals(404, e.code())
+
+            val errorBodyResponseJson = e.response()?.errorBody()?.string()
+            assertNotNull(errorBodyResponseJson)
+
+            val actual = Gson().fromJson(errorBodyResponseJson, TopicInfoFetchResult::class.java)
             assertEquals(expected, actual)
         }
     }
