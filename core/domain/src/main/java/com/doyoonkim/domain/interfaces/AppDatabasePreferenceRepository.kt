@@ -14,5 +14,7 @@ interface AppDatabasePreferenceRepository {
 
     fun setSyncStatus_2_3(status: Boolean)
 
+    fun setSyncStatus_5_6(status: Boolean)
+
     fun setDatabaseSyncPartialFailedStatus(status: Boolean)
 }

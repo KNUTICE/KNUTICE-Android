@@ -12,6 +12,12 @@ data class NoticeEntity(
     @ColumnInfo("notice_url") val url: String,
     @ColumnInfo("notice_image") val imageUrl: String,
     @ColumnInfo("info_dept") val departName: String,
+
+    @ColumnInfo("dept_code", defaultValue = "-1") val departmentCode: Int,
     @ColumnInfo("info_timestamp") val timestamp: String,
+    @Deprecated("String-type Topic ID has been migrated to Int-type ID")
     @ColumnInfo("notice_category") val noticeCategory: String
-)
+) {
+    val hasDepartmentCode: Boolean
+        get() = this.departmentCode >= 0
+}

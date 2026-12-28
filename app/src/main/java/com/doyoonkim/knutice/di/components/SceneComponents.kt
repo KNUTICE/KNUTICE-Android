@@ -311,6 +311,7 @@ interface NotificationPreferencesSceneComponent {
         ViewModelFactoryModule::class,
         SettingsSceneModule::class,
         PreProcessingUseCaseModule::class,
+        PreferencesRemoteModule::class,
         NoticeRemoteModule::class
     ]
 )
@@ -342,6 +343,7 @@ interface SettingsSceneComponent {
         NotificationModule::class,
         PreProcessingUseCaseModule::class,
         NoticeRemoteModule::class,
+        PreferencesRemoteModule::class,
         TokenRemoteModule::class
     ]
 )

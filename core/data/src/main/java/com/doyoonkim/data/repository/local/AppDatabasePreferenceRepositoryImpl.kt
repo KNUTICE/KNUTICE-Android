@@ -15,6 +15,7 @@ class AppDatabasePreferenceRepositoryImpl @Inject constructor(
 
         private const val DB_SYNC_1_2_STATUS = "DB_SYNC_1_2_STATUS"
         private const val DB_SYNC_2_3_STATUS = "DB_SYNC_2_3_STATUS"
+        private const val DB_SYNC_5_6_STATUS = "DB_SYNC_5_6_STATUS"
     }
 
     override fun isDatabaseSyncCompleted(): Boolean {
@@ -22,8 +23,7 @@ class AppDatabasePreferenceRepositoryImpl @Inject constructor(
         // appPref.getBoolean(DB_SYNC_1_2_STATUS, false) && appPref.getBoolean(DB_SYNC_2_3_STATUS, false)
 
         return with(appPref) {
-            getBoolean(DB_SYNC_1_2_STATUS, false) &&
-                getBoolean(DB_SYNC_2_3_STATUS, false)
+            getBoolean(DB_SYNC_1_2_STATUS, false) && getBoolean(DB_SYNC_2_3_STATUS, false) && getBoolean(DB_SYNC_5_6_STATUS, false)
         }
     }
 
@@ -34,6 +34,10 @@ class AppDatabasePreferenceRepositoryImpl @Inject constructor(
 
     override fun setSyncStatus_2_3(status: Boolean) =
         appPref.edit { putBoolean(DB_SYNC_2_3_STATUS, status) }
+
+    override fun setSyncStatus_5_6(status: Boolean) {
+        appPref.edit { putBoolean(DB_SYNC_5_6_STATUS, status) }
+    }
 
     override fun setDatabaseSyncPartialFailedStatus(status: Boolean) =
         appPref.edit { putBoolean(DB_SYNC_PARTIAL_FAIL, status) }
