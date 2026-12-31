@@ -278,7 +278,8 @@ class LocalRepositoryImpl @Inject constructor(
             imageUrl = this.imageUrl ?: "",
             departName = this.departName,
             timestamp = this.timestamp,
-            noticeCategory = this.noticeName
+            noticeCategory = this.noticeName,
+            departmentCode = this.topicCode
         ).run {
             this@toNoticeEntity.entityId?.let { id ->
                 this.copy(
@@ -295,6 +296,7 @@ class LocalRepositoryImpl @Inject constructor(
             url = this.url,
             imageUrl = this.imageUrl,
             departName = this.departName,
+            topicCode = this.departmentCode,
             timestamp = this.timestamp,
             noticeName = this.noticeCategory
         )

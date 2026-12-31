@@ -7,6 +7,7 @@ import com.doyoonkim.network.model.FcmTokenSaveRequest
 import com.doyoonkim.network.model.FcmTokenUpdateRequest
 import com.doyoonkim.network.model.ReportSaveRequest
 import com.doyoonkim.network.model.TopicUpdateRequest
+import com.doyoonkim.network.retrofit.KnuticeNoticeService
 import com.doyoonkim.network.retrofit.KnuticeService
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
@@ -20,10 +21,12 @@ import javax.inject.Inject
 // This class should be provided/injected as Singleton Instance.
 class KnuticeRemoteSource @Inject constructor(
     private val knuticeApi: KnuticeService,
+    private val knuticeNoticeService: KnuticeNoticeService,
     @IoDispatcher private val ioDispatcher: CoroutineDispatcher
 ) {
     private val TAG = "KnuticeRemoteSource"
 
+    @Deprecated("Topic/Category will be migrated to Int type id")
     suspend fun getNoticesPerPage(
         category: String,
         size: Int = 20,
@@ -34,10 +37,20 @@ class KnuticeRemoteSource @Inject constructor(
         }
     }
 
+    suspend fun getNoticesPerPage(
+        topicId: Int,
+        size: Int = 20,
+        lastNttId: Int? = null
+    ) = withContext(ioDispatcher) {
+        runCatching {
+            knuticeNoticeService.getNoticesPerPage(topicId, null, size, lastNttId)
+        }
+    }
+
     suspend fun getNoticeById(nttId: Int) =
         withContext(ioDispatcher) {
             runCatching {
-                knuticeApi.getNoticeById(nttId.toString())
+                knuticeNoticeService.getNoticeById(nttId)
             }
         }
 

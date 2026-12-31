@@ -12,3 +12,10 @@ data class NoticeTopicSubscriptionVO(
     val academic: Boolean = false,
     val employment: Boolean = false
 )
+
+data class TopicInfoVO(
+    val legacyId: String,
+    val id: Int,
+    val name: String,
+    val college: String?
+)

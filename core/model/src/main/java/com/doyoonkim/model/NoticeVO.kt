@@ -7,7 +7,9 @@ data class NoticeVO(
     val url: String = "",
     val imageUrl: String? = null,
     val departName: String = "",
+    val topicCode: Int = -1,
     val timestamp: String = "",
+    @Deprecated("String-type Topic ID has been migrated to Int-type ID")
     val noticeName: String = "",
     val isSummaryAvailable: Boolean = false,
     val isRecent: Boolean = false

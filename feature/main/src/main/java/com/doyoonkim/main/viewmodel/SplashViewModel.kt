@@ -73,6 +73,7 @@ class SplashViewModel @Inject constructor(
                 // result: Pair<Boolean, Boolean> (SyncCompleted, PartialFailed)
                 appDatabasePreference.setSyncStatus_1_2(result.completed)
                 appDatabasePreference.setSyncStatus_2_3(result.completed)
+                appDatabasePreference.setSyncStatus_5_6(result.completed)
                 appDatabasePreference.setDatabaseSyncPartialFailedStatus(result.withError)
 
                 if (result.completed) mutate(SplashMutation.DatabaseSync.Completed)

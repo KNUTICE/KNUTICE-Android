@@ -1,18 +1,21 @@
 package com.doyoonkim.data.repository.remote
 
 import android.util.Log
+import com.doyoonkim.common.util.LocalHelper
 import com.doyoonkim.domain.interfaces.AppTokenPreferenceRepository
 import com.doyoonkim.domain.interfaces.TopicSubscriptionRemoteRepository
 import com.doyoonkim.model.TopicType
 import com.doyoonkim.model.requestBody.TopicSubscriptionPreferencesBody
 import com.doyoonkim.network.KnuticeRemoteSource
 import com.doyoonkim.network.model.TopicUpdateRequest
+import com.doyoonkim.network.retrofit.KnuticeTopicService
 import kotlinx.coroutines.flow.flow
 import model.Metadata
 import javax.inject.Inject
 
 class RemoteSubscriptionRepositoryImpl @Inject constructor(
     private val remoteSource: KnuticeRemoteSource,
+    private val topicService: KnuticeTopicService,
     private val appPreference: AppTokenPreferenceRepository
 ) : TopicSubscriptionRemoteRepository {
 
@@ -65,6 +68,26 @@ class RemoteSubscriptionRepositoryImpl @Inject constructor(
             onFailure = {
                 it.printLog()
                 emit(false)
+            }
+        )
+    }
+
+    override fun getTopicIdByName(topicName: String) = flow {
+        topicService.runCatching {
+            val locale = LocalHelper.getDeviceLocale()
+            Log.d(this.javaClass.simpleName, "Locale: ${locale.toLanguageTag()}")
+            getTopicIdByName(locale.toLanguageTag(), topicName)
+        }.fold(
+            onSuccess = {
+                if (it.result?.resultCode == 200) {
+                    emit(it.body?.firstOrNull()?.toVO())
+                } else {
+                    it.result.printLog().also { emit(null) }
+                }
+            },
+            onFailure = {
+                it.printLog()
+                emit(null)
             }
         )
     }
