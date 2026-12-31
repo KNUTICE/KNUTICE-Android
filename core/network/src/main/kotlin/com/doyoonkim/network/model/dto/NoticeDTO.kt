@@ -30,6 +30,7 @@ data class NoticeDTO(
             departName = this.departName ?: "",
             timestamp = this.registeredAt ?: "",
             noticeName = this.topic ?: "",
+            topicCode = this.topicId ?: -1,
             isSummaryAvailable = this.isSummaryAvailable ?: false
         )
 }
